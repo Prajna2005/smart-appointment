@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="container mt-4">
+    <h2 class="mb-4">{% if edit %}Edit Doctor{% else %}Add Doctor{% endif %}</h2>
+    <form method="post" class="row g-3">
+      {{ form.hidden_tag() }}
+      <div class="col-md-6">{{ form.name.label(class_='form-label') }} {{ form.name(class_='form-control') }}</div>
+      <div class="col-md-6">{{ form.specialization.label(class_='form-label') }} {{ form.specialization(class_='form-control') }}</div>
+      <div class="col-12">{{ form.slots_available.label(class_='form-label') }} {{ form.slots_available(class_='form-control') }}</div>
+      <div class="col-12">{{ form.description.label(class_='form-label') }} {{ form.description(class_='form-control') }}</div>
+      <div class="col-12">{{ form.image_url.label(class_='form-label') }} {{ form.image_url(class_='form-control') }}</div>
+      <div class="col-12">{{ form.submit(class_='btn btn-primary') }}</div>
+    </form>
+  </div>
+{% endblock %}

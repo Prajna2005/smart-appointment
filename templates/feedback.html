@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="py-4">
+  <h2>Reach Us — Feedback</h2>
+
+  <!-- Contact Information -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <h4>Contact Information</h4>
+      <p><strong>Hospital Address:</strong><br>
+      LifeCare Hospital<br>
+      123 Wellness Ave<br>
+      Health City</p>
+      <p><strong>Phone Number:</strong><br>
+      +1 (555) 123-4567</p>
+    </div>
+  </div>
+
+  <p class="text-muted">We value your feedback. Here are some recent comments from patients:</p>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="list-group">
+        {% for f in feedbacks %}
+        <div class="list-group-item mb-3">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <strong>{{ f.name }}</strong>
+              <div class="text-muted small">{{ f.date }}</div>
+            </div>
+            <div>
+              {% for i in range(f.rating) %}
+                <span class="text-warning">★</span>
+              {% endfor %}
+              {% for i in range(5 - f.rating) %}
+                <span class="text-muted">☆</span>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="mt-2">{{ f.comment }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

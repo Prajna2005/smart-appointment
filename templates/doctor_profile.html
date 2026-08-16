@@ -1,0 +1,83 @@
+ {% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-8 mx-auto">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="mb-0">Doctor Profile</h2>
+        </div>
+        <div class="card-body">
+          <form method="post">
+            {{ form.hidden_tag() }}
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  {{ form.specialization.label(class_='form-label') }}
+                  {{ form.specialization(class_='form-control') }}
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  {{ form.qualification.label(class_='form-label') }}
+                  {{ form.qualification(class_='form-control') }}
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  {{ form.years_experience.label(class_='form-label') }}
+                  {{ form.years_experience(class_='form-control') }}
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  {{ form.consultation_type.label(class_='form-label') }}
+                  {{ form.consultation_type(class_='form-select') }}
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  {{ form.consultation_fee.label(class_='form-label') }}
+                  {{ form.consultation_fee(class_='form-control') }}
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  {{ form.contact_phone.label(class_='form-label') }}
+                  {{ form.contact_phone(class_='form-control') }}
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              {{ form.available_days.label(class_='form-label') }}
+              {{ form.available_days(class_='form-control') }}
+              <div class="form-text">Comma-separated days (e.g., Monday,Tuesday,Wednesday)</div>
+            </div>
+
+            <div class="mb-3">
+              {{ form.contact_email.label(class_='form-label') }}
+              {{ form.contact_email(class_='form-control') }}
+            </div>
+
+            <div class="mb-3">
+              {{ form.bio.label(class_='form-label') }}
+              {{ form.bio(class_='form-control', rows=4) }}
+            </div>
+
+            <div class="d-grid">
+              {{ form.submit(class_='btn btn-primary') }}
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

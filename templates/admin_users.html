@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">Admin - All Users</h2>
+  <div class="card">
+    <div class="card-header">
+      <h5 class="mb-0">Users List</h5>
+    </div>
+    <div class="card-body">
+      {% if users %}
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Phone</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for user in users %}
+                <tr>
+                  <td>{{ user.id }}</td>
+                  <td>{{ user.name }}</td>
+                  <td>{{ user.email }}</td>
+                  <td><span class="badge bg-{{ 'primary' if user.role == 'patient' else 'info' if user.role == 'doctor' else 'secondary' }}">{{ user.role }}</span></td>
+                  <td>{{ user.age or '-' }}</td>
+                  <td>{{ user.gender or '-' }}</td>
+                  <td>{{ user.phone or '-' }}</td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-danger" onclick="deleteUser({{ user.id }})">Delete</button>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted">No users found.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+function deleteUser(userId) {
+  if (confirm('Are you sure you want to delete this user?')) {
+    fetch('/admin/users/' + userId, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        location.reload();
+      } else {
+        alert('Error deleting user');
+      }
+    });
+  }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">Admin - All Appointments</h2>
+  <div class="card">
+    <div class="card-header">
+      <h5 class="mb-0">Appointments List</h5>
+    </div>
+    <div class="card-body">
+      {% if appointments %}
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Doctor</th>
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Payment Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for appointment in appointments %}
+                <tr>
+                  <td>{{ appointment.id }}</td>
+                  <td>{{ appointment.doctor_name }}</td>
+                  <td>{{ appointment.patient_name }}</td>
+                  <td>{{ appointment.date }}</td>
+                  <td>{{ appointment.time }}</td>
+                  <td><span class="badge bg-{{ 'success' if appointment.status == 'completed' else 'warning' if appointment.status == 'booked' else 'secondary' }}">{{ appointment.status }}</span></td>
+                  <td><span class="badge bg-{{ 'success' if appointment.payment_status == 'paid' else 'danger' }}">{{ appointment.payment_status }}</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-danger" onclick="deleteAppointment({{ appointment.id }})">Delete</button>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted">No appointments found.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+function deleteAppointment(appointmentId) {
+  if (confirm('Are you sure you want to delete this appointment?')) {
+    fetch('/admin/appointments/' + appointmentId, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        location.reload();
+      } else {
+        alert('Error deleting appointment');
+      }
+    });
+  }
+}
+</script>
+{% endblock %}

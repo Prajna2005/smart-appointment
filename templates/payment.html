@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Payment for appointment with {{ appointment['doctor_name'] }}</h2>
+  <p>Date: {{ appointment['date'] }} Time: {{ appointment['time'] }}</p>
+  <form method="post">
+    <button class="btn btn-primary">Simulate Payment (test)</button>
+  </form>
+{% endblock %}

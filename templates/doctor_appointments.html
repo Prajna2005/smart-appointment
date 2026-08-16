@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>All Appointments</h2>
+    <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-outline-secondary">
+      <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+    </a>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <h3 class="h5 mb-0">Appointment History</h3>
+        </div>
+        <div class="col-md-6">
+          <div class="d-flex justify-content-end">
+            <select class="form-select form-select-sm" style="width: auto;" onchange="filterAppointments(this.value)">
+              <option value="all">All Appointments</option>
+              <option value="upcoming">Upcoming</option>
+              <option value="past">Past</option>
+              <option value="today">Today</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      {% if appointments %}
+        <div class="table-responsive">
+          <table class="table table-hover" id="appointmentsTable">
+            <thead>
+              <tr>
+                <th>Date & Time</th>
+                <th>Patient</th>
+                <th>Contact</th>
+                <th>Status</th>
+                <th>Payment</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for a in appointments %}
+                <tr class="appointment-row" data-date="{{ a['date'] }}" data-status="{{ a['status'] }}">
+                  <td>
+                    <strong class="d-block">{{ a['date'] }}</strong>
+                    <small class="text-muted">{{ a['time'] }}</small>
+                  </td>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <div>
+                        <strong class="d-block">{{ a['patient_name'] }}</strong>
+                        <small class="text-muted">{{ a['patient_email'] }}</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td>{{ a['patient_email'] }}</td>
+                  <td>
+                    <span class="badge bg-{{ 'success' if a['status'] == 'completed' else 'warning' if a['status'] == 'booked' else 'secondary' }}">
+                      {{ a['status'].title() }}
+                    </span>
+                  </td>
+                  <td>
+                    <span class="badge bg-{{ 'success' if a['payment_status'] == 'paid' else 'danger' }}">
+                      {{ a['payment_status'].title() }}
+                    </span>
+                  </td>
+                  <td>
+                    <div class="btn-group btn-group-sm">
+                      <button class="btn btn-outline-primary" onclick="viewAppointment({{ a['id'] }})">
+                        View
+                      </button>
+                      {% if a['status'] == 'booked' %}
+                        <button class="btn btn-outline-success" onclick="completeAppointment({{ a['id'] }})">
+                          Complete
+                        </button>
+                        <button class="btn btn-outline-warning" onclick="rescheduleAppointment({{ a['id'] }})">
+                          Reschedule
+                        </button>
+                        <button class="btn btn-outline-danger" onclick="cancelAppointment({{ a['id'] }})">
+                          Cancel
+                        </button>
+                      {% endif %}
+                    </div>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted text-center py-4 mb-0">No appointments found</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+function filterAppointments(filter) {
+  const rows = document.querySelectorAll('.appointment-row');
+  const today = new Date().toISOString().split('T')[0];
+
+  rows.forEach(row => {
+    const date = row.getAttribute('data-date');
+    const status = row.getAttribute('data-status');
+    let show = true;
+
+    switch(filter) {
+      case 'upcoming':
+        show = date > today;
+        break;
+      case 'past':
+        show = date < today;
+        break;
+      case 'today':
+        show = date === today;
+        break;
+      default:
+        show = true;
+    }
+
+    row.style.display = show ? '' : 'none';
+  });
+}
+
+function viewAppointment(appointmentId) {
+  // TODO: Implement appointment details modal
+  alert('View appointment details - Feature coming soon');
+}
+
+function completeAppointment(appointmentId) {
+  if (confirm('Mark this appointment as completed?')) {
+    // TODO: Implement appointment completion with health record creation
+    alert('Appointment marked as completed');
+  }
+}
+
+function rescheduleAppointment(appointmentId) {
+  // TODO: Implement reschedule functionality
+  alert('Reschedule feature - Coming soon');
+}
+
+function cancelAppointment(appointmentId) {
+  if (confirm('Are you sure you want to cancel this appointment?')) {
+    // TODO: Implement appointment cancellation
+    alert('Appointment cancelled');
+  }
+}
+</script>
+{% endblock %}

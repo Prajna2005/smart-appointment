@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-lg border-0 rounded-lg">
+        <div class="card-header bg-success text-white text-center py-4">
+          <h2 class="mb-0">Patient Registration</h2>
+          <p class="mb-0">Create your patient account</p>
+        </div>
+        <div class="card-body p-5">
+          <form method="post">
+            {{ form.hidden_tag() }}
+            <div class="row">
+              <div class="col-md-6 mb-4">
+                {{ form.name.label(class_='form-label fw-bold') }}
+                {{ form.name(class_='form-control form-control-lg border-2', placeholder='Enter your full name') }}
+              </div>
+              <div class="col-md-6 mb-4">
+                {{ form.email.label(class_='form-label fw-bold') }}
+                {{ form.email(class_='form-control form-control-lg border-2', placeholder='Enter your email') }}
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-4 mb-4">
+                {{ form.age.label(class_='form-label fw-bold') }}
+                {{ form.age(class_='form-control form-control-lg border-2', placeholder='Enter your age') }}
+              </div>
+              <div class="col-md-4 mb-4">
+                {{ form.gender.label(class_='form-label fw-bold') }}
+                {{ form.gender(class_='form-select form-select-lg border-2') }}
+              </div>
+              <div class="col-md-4 mb-4">
+                {{ form.phone.label(class_='form-label fw-bold') }}
+                {{ form.phone(class_='form-control form-control-lg border-2', placeholder='Enter your phone number') }}
+              </div>
+            </div>
+            <div class="mb-4">
+              {{ form.password.label(class_='form-label fw-bold') }}
+              {{ form.password(class_='form-control form-control-lg border-2', placeholder='Create a password') }}
+            </div>
+            <div class="d-grid">
+              {{ form.submit(class_='btn btn-success btn-lg fw-bold') }}
+            </div>
+          </form>
+        </div>
+        <div class="card-footer text-center py-3">
+          <small class="text-muted">Already have an account? <a href="{{ url_for('patient_login') }}" class="text-success fw-bold">Login here</a></small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

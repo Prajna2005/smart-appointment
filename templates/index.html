@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="hero-section">
+    <div class="hero-bg">
+    </div>
+  </section>
+
+  <!-- Doctors Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3">
+          <div class="sidebar">
+            <h5 class="mb-3">Filter by Specialization</h5>
+            <ul class="list-group">
+              <li class="list-group-item {% if not selected_specialization %}active{% endif %}">
+                <a href="{{ url_for('index') }}" class="text-decoration-none">All Specializations</a>
+              </li>
+              {% for spec in specializations %}
+              <li class="list-group-item {% if selected_specialization == spec.specialization %}active{% endif %}">
+                <a href="{{ url_for('index', specialization=spec.specialization) }}" class="text-decoration-none">{{ spec.specialization }}</a>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+        <!-- Doctors Grid -->
+        <div class="col-md-9">
+          <h2 class="mb-4">Our Doctors</h2>
+          <div class="row g-4">
+            {% for doctor in doctors[:-2] %}
+            <div class="col-md-6 col-lg-4">
+              <div class="doctor-card card">
+                <img src="{{ doctor.image_url or url_for('avatar', doctor_id=doctor.id) }}" class="card-img-top" alt="{{ doctor.name }}">
+                <div class="card-body">
+                  <h5 class="card-title">{{ doctor.name }}</h5>
+                  <p class="card-text text-muted">{{ doctor.specialization }}</p>
+                  <p class="card-text">{{ doctor.description or 'Experienced medical professional.' }}</p>
+                  <a href="{{ url_for('doctor_detail', doctor_id=doctor.id) }}" class="btn btn-primary">View Details</a>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hospital Features Section -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-4">Why Choose LifeCare Hospital?</h2>
+      <div class="row g-4">
+        <div class="col-md-4 text-center">
+          <div class="feature-icon mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-shield-check text-primary" viewBox="0 0 16 16">
+              <path d="M5.338 1.59a61.44 61.44 0 0 0-2.837.856.481.481 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.725 10.725 0 0 0 2.287 2.233c.346.244.652.42.893.533.12.057.218.095.293.118a.55.55 0 0 0 .101.025.615.615 0 0 0 .1-.025c.076-.023.174-.061.294-.118.24-.113.547-.29.893-.533a10.726 10.726 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.775 11.775 0 0 1-2.517 2.453 7.159 7.159 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7.158 7.158 0 0 1-1.048-.625 11.777 11.777 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43c.658-.215 1.777-.57 2.887-.87z"/>
+              <path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0z"/>
+            </svg>
+          </div>
+          <h5>24/7 Emergency Care</h5>
+          <p class="text-muted">Round-the-clock emergency services with state-of-the-art equipment and expert medical staff.</p>
+        </div>
+        <div class="col-md-4 text-center">
+          <div class="feature-icon mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-gear text-primary" viewBox="0 0 16 16">
+              <path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z"/>
+              <path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z"/>
+            </svg>
+          </div>
+          <h5>Advanced Technology</h5>
+          <p class="text-muted">Cutting-edge medical technology including MRI, CT scans, and robotic surgery systems.</p>
+        </div>
+        <div class="col-md-4 text-center">
+          <div class="feature-icon mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-heart-pulse text-primary" viewBox="0 0 16 16">
+              <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053.918 3.995.78 5.323 1.508 7H.43c-2.128-5.697 4.165-8.83 7.394-7.412.234.103.468.164.702.185a.863.863 0 0 1 .142.025c1.192.233 3.109 1.227 3.109 5.292 0 1.26-.14 2.252-.332 3.126-.106.637-.252 1.2-.464 1.716a.31.31 0 0 1-.014.062.665.665 0 0 1-.348.353.81.81 0 0 1-.62-.024.665.665 0 0 1-.348-.353.31.31 0 0 1-.014-.062c-.212-.516-.358-1.08-.464-1.716C9.14 9.252 9 8.26 9 7c0-1.573-.804-2.526-1.716-3.248z"/>
+              <path d="M4.157 5.113a.5.5 0 0 1 .328.605l-.08.378A1.517 1.517 0 0 1 3 7.43c0 .706-.505 1.106-.879 1.395a.764.764 0 0 1-.105.06C1.734 9.244 1.5 9.76 1.5 10.5c0 1.618 1.276 2.904 2.846 3H8.5c1.57 0 2.846-1.286 2.846-2.904 0-.74-.234-1.256-.448-1.618a.764.764 0 0 1-.105-.06c-.374-.29-.879-.689-.879-1.395a1.517 1.517 0 0 1 .642-1.245l.08-.378a.5.5 0 0 1 .958.287l-.08.378a2.517 2.517 0 0 0-1.357 2.437c0 1.346.84 2.204 1.696 2.707.276.193.558.432.816.741.594.551.9 1.25.9 2.049 0 2.06-1.67 3.904-3.846 3.904H3.154c-2.176 0-3.846-1.844-3.846-3.904 0-.799.306-1.498.9-2.049.258-.309.54-.548.816-.741C2.84 10.204 3.68 9.346 3.68 8c0-1.045-.47-1.92-1.357-2.437l-.08-.378a.5.5 0 0 1 .287-.958z"/>
+            </svg>
+          </div>
+          <h5>Patient-Centered Care</h5>
+          <p class="text-muted">Compassionate care focused on patient comfort, dignity, and personalized treatment plans.</p>
+        </div>
+        <div class="col-md-4 text-center">
+          <div class="feature-icon mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-people text-primary" viewBox="0 0 16 16">
+              <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1h8zm-7.978-1A.261.261 0 0 1 7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002a.274.274 0 0 1-.014.002H7.022zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM6.936 9.28a5.88 5.88 0 0 0-1.23-.247A7.35 7.35 0 0 0 5 9c-4 0-5 3-5 4 0 .667.333 1 1 1h4.216A2.238 2.238 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816zM4.92 10A5.509 5.509 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275zM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0zm3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+            </svg>
+          </div>
+          <h5>Experienced Medical Staff</h5>
+          <p class="text-muted">Highly qualified doctors and nurses with years of experience in various medical specialties.</p>
+        </div>
+        <div class="col-md-4 text-center">
+          <div class="feature-icon mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-cash text-primary" viewBox="0 0 16 16">
+              <path d="M8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
+              <path d="M0 4a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V4zm3 0a2 2 0 0 1-2 2v4a2 2 0 0 1 2 2h10a2 2 0 0 1 2-2V6a2 2 0 0 1-2-2H3z"/>
+            </svg>
+          </div>
+          <h5>Affordable Care</h5>
+          <p class="text-muted">Quality healthcare services at competitive prices with flexible payment options and insurance coverage.</p>
+        </div>
+        <div class="col-md-4 text-center">
+          <div class="feature-icon mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-calendar-check text-primary" viewBox="0 0 16 16">
+              <path d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0z"/>
+              <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/>
+            </svg>
+          </div>
+          <h5>Quick Appointments</h5>
+          <p class="text-muted">Easy online booking system with minimal wait times and same-day appointments when available.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facilities Section -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center mb-4">Our Facilities</h2>
+      <div class="row g-4">
+        <div class="col-md-3 text-center">
+          <div class="facility-icon mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-shop text-secondary" viewBox="0 0 16 16">
+              <path d="M2.97 1.35A1 1 0 0 1 3.73 1h8.54a1 1 0 0 1 .76.35l2.609 3.044A1.5 1.5 0 0 1 16 5.37v.255a2.375 2.375 0 0 1-4.25 1.458A2.371 2.371 0 0 1 9.875 8 2.37 2.37 0 0 1 8 7.083 2.37 2.37 0 0 1 6.125 8a2.37 2.37 0 0 1-1.875-.917A2.375 2.375 0 0 1 0 5.625V5.37a1.5 1.5 0 0 1 .361-.976l2.61-3.045zm1.78 4.275a1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0 1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0 1.375 1.375 0 1 0 2.75 0V5.37a.5.5 0 0 0-.12-.325L12.27 2H3.73L1.12 5.045A.5.5 0 0 0 1 5.37v.255a1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0zM1.5 8.5A.5.5 0 0 1 2 9v6h1v-5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5h6V9a.5.5 0 0 1 1 0v6h.5a.5.5 0 0 1 0 1h-12a.5.5 0 0 1 0-1H1.5V9a.5.5 0 0 1 .5-.5zM4 15h3v-5H4v5zm5-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-3zm3 0h-2v3h2v-3z"/>
+            </svg>
+          </div>
+          <h6>24/7 Pharmacy</h6>
+        </div>
+        <div class="col-md-3 text-center">
+          <div class="facility-icon mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-cup-hot text-secondary" viewBox="0 0 16 16">
+              <path d="M2.522 5H2a.5.5 0 0 0-.494.574l1.372 9.149A1.5 1.5 0 0 0 4.36 15h7.278a1.5 1.5 0 0 0 1.483-1.277l1.373-9.149A.5.5 0 0 0 14 5h-.522A5.5 5.5 0 0 0 2.522 5zm1.005 0a4.5 4.5 0 0 1 8.945 0H3.527zm9.892 1-1.286 8.574a.5.5 0 0 1-.496.431H4.36a.5.5 0 0 1-.496-.431L2.579 6H13.42z"/>
+              <path fill-rule="evenodd" d="M.5 9.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1H1a.5.5 0 0 1-.5-.5zm5 0a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5zm5 0a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5zm-2-5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zM2 13.854a3.5 3.5 0 0 1 0-.708V8a2 2 0 0 1 2-2h1a1 1 0 0 1 1 1v5.646a.5.5 0 0 1-.146.354L5.5 13.5l-.354.354a.5.5 0 0 1-.708 0l-.5-.5a.5.5 0 0 1 0-.708l.5-.5.354-.354a.5.5 0 1 1 .708.708z"/>
+            </svg>
+          </div>
+          <h6>Cafeteria</h6>
+        </div>
+        <div class="col-md-3 text-center">
+          <div class="facility-icon mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-car-front text-secondary" viewBox="0 0 16 16">
+              <path d="M4 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm10 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM6 8a1 1 0 0 0 0 2h4a1 1 0 0 0 0-2H6zM4.862 4.276 3.906 6.19a.51.51 0 0 0 .497.731c.91-.073 2.35-.17 3.597-.17 1.247 0 2.688.097 3.597.17a.51.51 0 0 0 .497-.731l-.956-1.913A.5.5 0 0 0 10.691 4H5.309a.5.5 0 0 0-.447.276z"/>
+              <path d="M2.52 3.515A2.5 2.5 0 0 1 4.82 2h6.362a2.5 2.5 0 0 1 2.3 1.515l.792 1.848a.807.807 0 0 0 .261.34l1.993 1.654a.5.5 0 0 0 .634-.11.5.5 0 0 0-.44-.746l-1.993-1.654a.809.809 0 0 0-.261-.34L12.82 3.5A1.5 1.5 0 0 0 11.362 3H4.638a1.5 1.5 0 0 0-1.382.5l-.792 1.847-.261.34-1.993 1.654a.5.5 0 1 1-.634.11.5.5 0 0 1 .44-.746l1.993-1.654a.807.807 0 0 1 .261-.34l.792-1.848Z"/>
+            </svg>
+          </div>
+          <h6>Parking</h6>
+        </div>
+        <div class="col-md-3 text-center">
+          <div class="facility-icon mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-wifi text-secondary" viewBox="0 0 16 16">
+              <path d="M15.384 6.115a.485.485 0 0 0-.047-.736A12.444 12.444 0 0 0 8 3C5.259 3 2.723 3.882.663 5.379a.485.485 0 0 0-.048.736.518.518 0 0 0 .668.05A11.448 11.448 0 0 1 8 4c2.507 0 4.827.802 6.716 2.164.205.148.49.13.668-.049z"/>
+              <path d="M13.229 8.271a.482.482 0 0 0-.063-.745A9.455 9.455 0 0 0 8 6c-1.905 0-3.68.56-5.166 1.526a.48.48 0 0 0-.063.745.525.525 0 0 0 .652.065A8.46 8.46 0 0 1 8 7a8.46 8.46 0 0 1 4.576 1.336c.206.132.48.108.653-.065zm-2.183 2.183c.226-.226.185-.605-.1-.75A6.473 6.473 0 0 0 8 9c-1.06 0-2.062.254-2.946.716-.286.145-.326.524-.1.75l.015.015c.23.234.598.2.788-.02A5.467 5.467 0 0 1 8 10c.593 0 1.17.071 1.713.204a.5.5 0 0 0 .488-.142l.005-.006z"/>
+              <path d="M10.157 12.069a.256.256 0 0 0-.028-.379c-.9-.623-2.91-.969-4.129-.969-1.218 0-3.227.346-4.13.969a.256.256 0 0 0-.027.379c.178.204.527.184.705-.093.9-.615 2.901-.963 4.125-.963 1.225 0 3.226.348 4.125.963.178.207.527.287.705.093z"/>
+            </svg>
+          </div>
+          <h6>Wi-Fi Access</h6>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

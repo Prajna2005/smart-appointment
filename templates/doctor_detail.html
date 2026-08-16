@@ -1,0 +1,67 @@
+hospisant hw{% extends 'base.html' %}
+{% block content %}
+  <div class="row g-4">
+    <div class="col-md-5">
+      <div class="card shadow-sm">
+        {% if doctor['image_url'] %}
+          <img src="{{ doctor['image_url'] }}" class="card-img-top object-fit-cover" alt="{{ doctor['name'] }}">
+        {% else %}
+          <img src="{{ url_for('avatar', doctor_id=doctor['id']) }}" class="card-img-top object-fit-cover" alt="{{ doctor['name'] }}">
+        {% endif %}
+        <div class="card-body">
+          <h4 class="card-title">{{ doctor['name'] }}</h4>
+          <p class="text-primary mb-1">{{ doctor['specialization'] }}</p>
+          <p class="text-muted small mb-2">{{ doctor['description'] or 'No description available.' }}</p>
+          <p class="mb-0"><strong>Available slots:</strong></p>
+          <p class="text-muted small">{{ doctor['slots_available'] }}</p>
+        </div>
+      </div>
+      <div class="mt-3 p-3 bg-white rounded shadow-sm">
+        <h5 class="mb-2">About MeridianCare</h5>
+        <p class="small text-muted mb-0">LifeCare Hospital is a multispeciality facility offering advanced diagnostics, operating theatres and outpatient services. Our focus is safe, timely care and clear communication.</p>
+      </div>
+    </div>
+
+    <div class="col-md-7">
+      <h3 class="mb-3">Book appointment</h3>
+      {% if current_user_obj %}
+        <form method="post" action="{{ url_for('book', doctor_id=doctor['id']) }}">
+          {{ form.hidden_tag() }}
+          <div class="row">
+            <div class="col-md-6 mb-3">{{ form.date.label }} {{ form.date(class_='form-control', id='datefield') }}</div>
+            <div class="col-md-6 mb-3">
+              <label>Available slots</label>
+              <select name="time" id="slots" class="form-select"> <option value="">Select date</option> </select>
+            </div>
+          </div>
+          <div class="mb-3">{{ form.submit(class_='btn btn-primary') }}</div>
+        </form>
+      {% else %}
+        <p>Please <a href="{{ url_for('login') }}">login</a> to book.</p>
+      {% endif %}
+
+      <h4 class="mt-4">About the specialist</h4>
+      <p class="text-muted">Detailed profile, education, experience and patient reviews would appear here.</p>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      const dateField = document.getElementById('datefield');
+      const slots = document.getElementById('slots');
+      if(!dateField) return;
+      dateField.addEventListener('change', function(){
+        const date = this.value;
+        fetch(`/slots?doctor_id={{ doctor['id'] }}&date=${date}`)
+          .then(r=>r.json()).then(data=>{
+            slots.innerHTML = '';
+            if(!data.slots.length){
+              const o = document.createElement('option'); o.text = 'No slots'; slots.add(o); return;
+            }
+            data.slots.forEach(s=>{ const o = document.createElement('option'); o.value = s; o.text = s; slots.add(o); });
+          })
+      });
+    });
+  </script>
+
+{% endblock %}

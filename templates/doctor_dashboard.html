@@ -1,0 +1,280 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+  <!-- Doctor Dashboard Overview -->
+  <div class="row mb-4">
+    <div class="col-md-12">
+      <h2 class="mb-3">Doctor Dashboard</h2>
+      <div class="row g-3">
+        <div class="col-md-3">
+          <div class="card bg-primary text-white">
+            <div class="card-body">
+              <h6 class="card-title">Today's Appointments</h6>
+              <h2 class="mb-0">{{ today_appointments|length }}</h2>
+              <small>Scheduled visits</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card bg-success text-white">
+            <div class="card-body">
+              <h6 class="card-title">Upcoming Appointments</h6>
+              <h2 class="mb-0">{{ upcoming_appointments|length }}</h2>
+              <small>Future bookings</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card bg-info text-white">
+            <div class="card-body">
+              <h6 class="card-title">Total Patients</h6>
+              <h2 class="mb-0">{{ doctor.patients_count or 0 }}</h2>
+              <small>Unique patients</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card bg-warning text-white">
+            <div class="card-body">
+              <h6 class="card-title">Consultation Fee</h6>
+              <h2 class="mb-0">₹{{ doctor.consultation_fee or 0 }}</h2>
+              <small>Per visit</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Today's Appointments -->
+  <div class="card mb-4">
+    <div class="card-header bg-white">
+      <h3 class="h5 mb-0">Today's Appointments</h3>
+    </div>
+    <div class="card-body">
+      {% if today_appointments %}
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Patient</th>
+                <th>Contact</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for a in today_appointments %}
+                <tr>
+                  <td><strong>{{ a['time'] }}</strong></td>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <div>
+                        <strong class="d-block">{{ a['patient_name'] }}</strong>
+                        <small class="text-muted">{{ a['patient_email'] }}</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td>{{ a['patient_email'] }}</td>
+                  <td>
+                    <span class="badge bg-{{ 'success' if a['status'] == 'completed' else 'warning' }}">
+                      {{ a['status'].title() }}
+                    </span>
+                  </td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-primary me-1" onclick="viewAppointment({{ a['id'] }})">
+                      View
+                    </button>
+                    <button class="btn btn-sm btn-outline-success me-1" onclick="completeAppointment({{ a['id'] }})">
+                      Complete
+                    </button>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted text-center py-4 mb-0">No appointments scheduled for today</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Upcoming Appointments -->
+  <div class="card mb-4">
+    <div class="card-header bg-white">
+      <h3 class="h5 mb-0">Upcoming Appointments</h3>
+    </div>
+    <div class="card-body">
+      {% if upcoming_appointments %}
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Date & Time</th>
+                <th>Patient</th>
+                <th>Contact</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for a in upcoming_appointments %}
+                <tr>
+                  <td>
+                    <strong class="d-block">{{ a['date'] }}</strong>
+                    <small class="text-muted">{{ a['time'] }}</small>
+                  </td>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <div>
+                        <strong class="d-block">{{ a['patient_name'] }}</strong>
+                        <small class="text-muted">{{ a['patient_email'] }}</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td>{{ a['patient_email'] }}</td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-primary me-1" onclick="viewAppointment({{ a['id'] }})">
+                      View
+                    </button>
+                    <button class="btn btn-sm btn-outline-warning me-1" onclick="rescheduleAppointment({{ a['id'] }})">
+                      Reschedule
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="cancelAppointment({{ a['id'] }})">
+                      Cancel
+                    </button>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted text-center py-4 mb-0">No upcoming appointments</p>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if is_hospital_doctor %}
+  <!-- Doctor Registration Details -->
+  <div class="card mb-4">
+    <div class="card-header bg-white">
+      <h3 class="h5 mb-0">Doctor Registration Details</h3>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          <p><strong>Name:</strong> {{ doctor_registration.name }}</p>
+          <p><strong>Specialization:</strong> {{ doctor_registration.specialization }}</p>
+          <p><strong>Qualification:</strong> {{ doctor_registration.qualification or 'N/A' }}</p>
+          <p><strong>Years of Experience:</strong> {{ doctor_registration.years_experience or 'N/A' }}</p>
+        </div>
+        <div class="col-md-6">
+          <p><strong>Consultation Type:</strong> {{ doctor_registration.consultation_type or 'N/A' }}</p>
+          <p><strong>Consultation Fee:</strong> ₹{{ doctor_registration.consultation_fee or 'N/A' }}</p>
+          <p><strong>Available Days:</strong> {{ doctor_registration.available_days or 'N/A' }}</p>
+          <p><strong>Contact Email:</strong> {{ doctor_registration.contact_email or 'N/A' }}</p>
+          <p><strong>Contact Phone:</strong> {{ doctor_registration.contact_phone or 'N/A' }}</p>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <p><strong>Bio:</strong> {{ doctor_registration.bio or 'N/A' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Patient Details by Department -->
+  <div class="card mb-4">
+    <div class="card-header bg-white">
+      <h3 class="h5 mb-0">Patient Details by Department</h3>
+    </div>
+    <div class="card-body">
+      {% if patient_departments %}
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Department</th>
+                <th>Patient Count</th>
+                <th>Patient Names</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for dept in patient_departments %}
+                <tr>
+                  <td><strong>{{ dept['department'] }}</strong></td>
+                  <td>{{ dept['patient_count'] }}</td>
+                  <td>{{ dept['patient_names'] }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted text-center py-4 mb-0">No patient data available</p>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Quick Actions -->
+  <div class="card">
+    <div class="card-header bg-white">
+      <h3 class="h5 mb-0">Quick Actions</h3>
+    </div>
+    <div class="card-body">
+      <div class="row g-2">
+        <div class="col-md-3">
+          <a href="{{ url_for('doctor_profile') }}" class="btn btn-outline-primary w-100">
+            <i class="fas fa-user-md me-2"></i>Update Profile
+          </a>
+        </div>
+        <div class="col-md-3">
+          <a href="{{ url_for('doctor_appointments') }}" class="btn btn-outline-success w-100">
+            <i class="fas fa-calendar-check me-2"></i>All Appointments
+          </a>
+        </div>
+        <div class="col-md-3">
+          <a href="{{ url_for('doctor_patients') }}" class="btn btn-outline-info w-100">
+            <i class="fas fa-users me-2"></i>My Patients
+          </a>
+        </div>
+        <div class="col-md-3">
+          <a href="{{ url_for('doctor_schedule') }}" class="btn btn-outline-warning w-100">
+            <i class="fas fa-clock me-2"></i>Manage Schedule
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function viewAppointment(appointmentId) {
+  // TODO: Implement appointment details modal/view
+  alert('View appointment details - Feature coming soon');
+}
+
+function completeAppointment(appointmentId) {
+  if (confirm('Mark this appointment as completed?')) {
+    // TODO: Implement appointment completion
+    alert('Appointment marked as completed');
+  }
+}
+
+function rescheduleAppointment(appointmentId) {
+  // TODO: Implement reschedule functionality
+  alert('Reschedule feature - Coming soon');
+}
+
+function cancelAppointment(appointmentId) {
+  if (confirm('Are you sure you want to cancel this appointment?')) {
+    // TODO: Implement appointment cancellation
+    alert('Appointment cancelled');
+  }
+}
+</script>
+{% endblock %}
